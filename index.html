@@ -3,292 +3,332 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Gil Pasternak - Senior Research Scientist at Code Metal</title>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <title>Gil Pasternak — Senior Research Scientist at Code Metal</title>
+    <meta name="description" content="Personal website of Gil Pasternak, Senior Research Scientist at Code Metal working on post-training and evals.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
     <style>
+        :root {
+            --navy-950: #0b1224;
+            --navy-900: #0f172a;
+            --navy-800: #1e3a8a;
+            --blue-600: #2563eb;
+            --blue-500: #3b82f6;
+            --blue-50: #eff6ff;
+            --slate-900: #0f172a;
+            --slate-700: #334155;
+            --slate-600: #475569;
+            --slate-500: #64748b;
+            --slate-200: #e2e8f0;
+            --slate-100: #f1f5f9;
+            --slate-50: #f8fafc;
+            --white: #ffffff;
+        }
+
         * {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
         }
 
+        html {
+            scroll-behavior: smooth;
+        }
+
         body {
-            font-family: 'Inter', sans-serif;
-            line-height: 1.6;
-            color: #2d3748;
-            background: linear-gradient(135deg, #2c5aa0 0%, #1e3a8a 50%, #0f172a 100%);
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            line-height: 1.65;
+            color: var(--slate-700);
+            background: var(--slate-50);
             min-height: 100vh;
+            -webkit-font-smoothing: antialiased;
         }
 
         .container {
-            max-width: 1200px;
+            max-width: 960px;
             margin: 0 auto;
-            padding: 0 20px;
+            padding: 0 24px;
         }
 
-        /* Header */
+        /* Unified Sticky Header */
         header {
-            background: rgba(255, 255, 255, 0.95);
-            backdrop-filter: blur(10px);
-            position: fixed;
+            position: sticky;
             top: 0;
-            width: 100%;
             z-index: 1000;
-            box-shadow: 0 2px 20px rgba(0, 0, 0, 0.1);
+            background: rgba(255, 255, 255, 0.92);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--slate-200);
         }
 
-        .header-content {
+        .header-inner {
             display: flex;
-            justify-content: space-between;
             align-items: center;
-            padding: 1rem 0;
+            justify-content: space-between;
+            gap: 1.5rem;
+            height: 68px;
         }
 
         .logo {
-            font-size: 1.5rem;
+            font-size: 1.125rem;
             font-weight: 700;
-            color: #1e3a8a;
-        }
-
-        .social-links {
-            display: flex;
-            gap: 1rem;
-        }
-
-        .social-links a {
-            color: #1e3a8a;
-            font-size: 1.2rem;
-            transition: color 0.3s ease;
-        }
-
-        .social-links a:hover {
-            color: #3b82f6;
-        }
-
-        /* Navigation */
-        nav {
-            background: rgba(255, 255, 255, 0.9);
-            backdrop-filter: blur(10px);
-            position: sticky;
-            top: 70px;
-            z-index: 999;
-            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            letter-spacing: -0.02em;
+            color: var(--navy-900);
+            text-decoration: none;
+            white-space: nowrap;
         }
 
         .nav-links {
             display: flex;
-            justify-content: center;
-            gap: 2rem;
-            padding: 1rem 0;
+            align-items: center;
+            gap: 0.35rem;
         }
 
         .nav-links a {
             text-decoration: none;
-            color: #1e3a8a;
+            color: var(--slate-600);
+            font-size: 0.925rem;
             font-weight: 500;
-            padding: 0.5rem 1rem;
+            padding: 0.45rem 0.85rem;
             border-radius: 8px;
-            transition: all 0.3s ease;
+            transition: color 0.2s ease, background-color 0.2s ease;
         }
 
-        .nav-links a:hover,
+        .nav-links a:hover {
+            color: var(--navy-800);
+            background: var(--slate-100);
+        }
+
         .nav-links a.active {
-            background: #3b82f6;
-            color: white;
+            color: var(--blue-600);
+            background: var(--blue-50);
         }
 
-        /* Hero Section */
-        .hero {
-            background: rgba(255, 255, 255, 0.1);
-            backdrop-filter: blur(10px);
-            margin: 2rem 0;
-            border-radius: 16px;
-            padding: 4rem 3rem;
-            text-align: center;
-            color: white;
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        .social-links {
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
         }
 
-        .hero h1 {
-            font-size: 3.5rem;
-            font-weight: 700;
-            margin-bottom: 1rem;
-            background: linear-gradient(135deg, #60a5fa, #a78bfa);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
+        .social-links a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 36px;
+            height: 36px;
+            border-radius: 8px;
+            color: var(--slate-600);
+            font-size: 1.05rem;
+            text-decoration: none;
+            transition: color 0.2s ease, background-color 0.2s ease;
         }
 
-        .hero p {
-            font-size: 1.3rem;
-            opacity: 0.9;
-            max-width: 600px;
-            margin: 0 auto;
-            line-height: 1.6;
+        .social-links a:hover {
+            color: var(--navy-800);
+            background: var(--slate-100);
         }
 
-        /* Main Content */
-        main {
-            margin-top: 140px;
-            padding: 2rem 0;
+        /* Hero Banner */
+        .hero-band {
+            background:
+                radial-gradient(circle at 85% 15%, rgba(59, 130, 246, 0.22), transparent 45%),
+                linear-gradient(135deg, var(--navy-950) 0%, #15244d 55%, var(--navy-800) 100%);
+            color: var(--white);
+            padding: 4.25rem 0 4rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
         }
 
-        .section {
-            background: white;
-            margin: 2rem 0;
-            border-radius: 16px;
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
-            overflow: hidden;
-            scroll-margin-top: 160px;
-            opacity: 0;
-            transform: translateY(30px);
-            animation: fadeInUp 0.8s ease forwards;
+        .hero-grid {
+            display: grid;
+            grid-template-columns: auto 1fr;
+            gap: 2.25rem;
+            align-items: center;
         }
 
-        @keyframes fadeInUp {
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
+        .profile-image {
+            width: 132px;
+            height: 132px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 3px solid rgba(255, 255, 255, 0.22);
+            box-shadow: 0 12px 32px rgba(0, 0, 0, 0.3);
         }
 
-        .section:nth-child(2) { animation-delay: 0.1s; }
-        .section:nth-child(3) { animation-delay: 0.2s; }
-        .section:nth-child(4) { animation-delay: 0.3s; }
-        .section:nth-child(5) { animation-delay: 0.4s; }
-        .section:nth-child(6) { animation-delay: 0.5s; }
-
-        .section-header {
-            background: linear-gradient(135deg, #3b82f6 0%, #1e3a8a 100%);
-            color: white;
-            padding: 2rem;
-            text-align: center;
-        }
-
-        .section-header h2 {
+        .hero-copy h1 {
             font-size: 2.5rem;
-            font-weight: 600;
+            font-weight: 700;
+            letter-spacing: -0.03em;
+            line-height: 1.15;
+            color: var(--white);
             margin-bottom: 0.5rem;
         }
 
-        .section-content {
-            padding: 3rem;
+        .hero-role {
+            font-size: 1.15rem;
+            font-weight: 500;
+            color: #bfdbfe;
+            margin-bottom: 0.35rem;
+        }
+
+        .hero-focus {
+            font-size: 0.98rem;
+            color: #cbd5e1;
+            margin-bottom: 1.35rem;
+        }
+
+        .hero-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.65rem;
+        }
+
+        .hero-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.45rem;
+            padding: 0.45rem 0.9rem;
+            border-radius: 8px;
+            font-size: 0.875rem;
+            font-weight: 500;
+            color: var(--white);
+            text-decoration: none;
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.16);
+            transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+        }
+
+        .hero-pill:hover {
+            background: rgba(255, 255, 255, 0.18);
+            border-color: rgba(255, 255, 255, 0.3);
+            transform: translateY(-1px);
+        }
+
+        /* Main Sections */
+        main {
+            padding: 2.75rem 0 4rem;
+        }
+
+        .section-stack {
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+        }
+
+        .section {
+            background: var(--white);
+            border: 1px solid var(--slate-200);
+            border-radius: 14px;
+            box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04), 0 8px 24px rgba(15, 23, 42, 0.03);
+            padding: 2.5rem 2.75rem;
+            scroll-margin-top: 92px;
+        }
+
+        .section-top {
+            display: flex;
+            align-items: flex-end;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 1rem;
+            padding-bottom: 1.15rem;
+            margin-bottom: 1.75rem;
+            border-bottom: 1px solid var(--slate-100);
+        }
+
+        .section-eyebrow {
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            color: var(--blue-600);
+            margin-bottom: 0.25rem;
+        }
+
+        .section-top h2 {
+            font-size: 1.6rem;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+            color: var(--navy-900);
+            line-height: 1.25;
         }
 
         /* About Section */
         .about-content {
-            font-size: 1.1rem;
+            font-size: 1.03rem;
             line-height: 1.8;
-            color: #4a5568;
+            color: var(--slate-700);
+            max-width: 74ch;
         }
 
-        .about-content p {
-            margin-bottom: 1.5rem;
+        .about-content p + p {
+            margin-top: 1.15rem;
         }
 
         .about-content a {
-            color: #3b82f6;
+            color: var(--blue-600);
             text-decoration: none;
             font-weight: 500;
-            transition: color 0.3s ease;
+            border-bottom: 1px solid rgba(37, 99, 235, 0.25);
+            transition: color 0.2s ease, border-color 0.2s ease;
         }
 
         .about-content a:hover {
-            color: #1e3a8a;
-            text-decoration: underline;
-        }
-
-        .about-grid {
-            display: grid;
-            grid-template-columns: auto 1fr;
-            gap: 2rem;
-            align-items: start;
-            margin-bottom: 2rem;
-        }
-
-        .profile-image {
-            width: 150px;
-            height: 150px;
-            border-radius: 50%;
-            object-fit: cover;
-            border: 4px solid #e2e8f0;
-            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
-        }
-
-        .profile-intro {
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-        }
-
-        .profile-intro h3 {
-            font-size: 1.5rem;
-            color: #1e3a8a;
-            margin-bottom: 0.5rem;
-        }
-
-        .profile-intro p {
-            font-size: 1.1rem;
-            color: #4a5568;
-            margin: 0;
+            color: var(--navy-800);
+            border-bottom-color: var(--navy-800);
         }
 
         /* Experience Section */
-        .resume-wrap {
-            display: flex;
-            flex-direction: column;
-            gap: 1rem;
-        }
-
         .resume-actions {
             display: flex;
             flex-wrap: wrap;
-            gap: 0.75rem;
-            justify-content: flex-end;
+            gap: 0.6rem;
         }
 
-        .resume-actions a {
+        .btn-primary,
+        .btn-secondary {
             display: inline-flex;
             align-items: center;
-            gap: 0.4rem;
-            padding: 0.55rem 1rem;
+            gap: 0.45rem;
+            padding: 0.5rem 0.95rem;
             border-radius: 8px;
             text-decoration: none;
             font-weight: 500;
-            font-size: 0.95rem;
-            transition: all 0.3s ease;
+            font-size: 0.875rem;
+            transition: all 0.2s ease;
         }
 
-        .resume-actions .resume-open {
-            background: linear-gradient(135deg, #3b82f6 0%, #1e3a8a 100%);
-            color: white;
+        .btn-primary {
+            background: var(--navy-800);
+            color: var(--white);
+            border: 1px solid var(--navy-800);
         }
 
-        .resume-actions .resume-open:hover {
-            transform: translateY(-1px);
-            box-shadow: 0 4px 12px rgba(59, 130, 246, 0.35);
+        .btn-primary:hover {
+            background: var(--blue-600);
+            border-color: var(--blue-600);
         }
 
-        .resume-actions .resume-download {
-            background: #f8fafc;
-            color: #1e3a8a;
-            border: 1px solid #e2e8f0;
+        .btn-secondary {
+            background: var(--white);
+            color: var(--slate-700);
+            border: 1px solid var(--slate-200);
         }
 
-        .resume-actions .resume-download:hover {
-            background: #eef2ff;
-            border-color: #c7d2fe;
+        .btn-secondary:hover {
+            color: var(--navy-800);
+            border-color: #cbd5e1;
+            background: var(--slate-50);
         }
 
         .resume-viewer {
             width: 100%;
-            max-height: 800px;
+            max-height: 780px;
             overflow: auto;
-            border-radius: 8px;
-            background: #e2e8f0;
-            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
-            padding: 1rem;
+            border-radius: 10px;
+            background: var(--slate-100);
+            border: 1px solid var(--slate-200);
+            padding: 1.25rem;
             -webkit-overflow-scrolling: touch;
         }
 
@@ -297,8 +337,8 @@
             width: 100%;
             height: auto;
             margin: 0 auto 1rem;
-            background: white;
-            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+            background: var(--white);
+            box-shadow: 0 2px 10px rgba(15, 23, 42, 0.08);
             border-radius: 4px;
         }
 
@@ -308,9 +348,9 @@
 
         .resume-status {
             text-align: center;
-            color: #4a5568;
+            color: var(--slate-600);
             padding: 2rem 1rem;
-            font-size: 1rem;
+            font-size: 0.98rem;
         }
 
         .resume-status.error {
@@ -326,279 +366,317 @@
 
         .blog-card {
             display: grid;
-            grid-template-columns: 300px 1fr;
-            gap: 2rem;
-            background: #f8fafc;
+            grid-template-columns: 270px 1fr;
+            gap: 1.75rem;
+            background: var(--slate-50);
             border-radius: 12px;
-            padding: 1.75rem;
-            border: 1px solid #e2e8f0;
-            transition: all 0.3s ease;
+            padding: 1.5rem;
+            border: 1px solid var(--slate-200);
+            transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
             align-items: center;
         }
 
         .blog-card:hover {
-            transform: translateY(-4px);
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+            border-color: #bfdbfe;
+            box-shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
+            transform: translateY(-2px);
         }
 
         .blog-card-thumb {
             width: 100%;
             height: auto;
             border-radius: 8px;
-            border: 1px solid #e2e8f0;
+            border: 1px solid var(--slate-200);
+            background: var(--white);
             display: block;
         }
 
         .blog-meta {
             display: flex;
             flex-wrap: wrap;
-            gap: 0.75rem;
+            gap: 0.65rem;
             align-items: center;
-            font-size: 0.85rem;
-            color: #64748b;
-            margin-bottom: 0.6rem;
+            font-size: 0.825rem;
+            color: var(--slate-500);
+            margin-bottom: 0.55rem;
         }
 
         .blog-tag {
-            background: #dbeafe;
-            color: #1e40af;
-            padding: 0.15rem 0.6rem;
+            background: var(--blue-50);
+            color: var(--blue-600);
+            padding: 0.12rem 0.55rem;
             border-radius: 999px;
-            font-weight: 500;
-            font-size: 0.8rem;
+            font-weight: 600;
+            font-size: 0.75rem;
         }
 
         .blog-card h3 {
-            font-size: 1.4rem;
-            line-height: 1.3;
-            margin-bottom: 0.75rem;
+            font-size: 1.25rem;
+            font-weight: 600;
+            letter-spacing: -0.015em;
+            line-height: 1.35;
+            margin-bottom: 0.6rem;
         }
 
         .blog-card h3 a {
-            color: #1e3a8a;
+            color: var(--navy-900);
             text-decoration: none;
-            transition: color 0.3s ease;
+            transition: color 0.2s ease;
         }
 
         .blog-card h3 a:hover {
-            color: #3b82f6;
+            color: var(--blue-600);
         }
 
         .blog-card p {
-            color: #4a5568;
+            font-size: 0.96rem;
+            color: var(--slate-600);
             line-height: 1.65;
-            margin-bottom: 1.15rem;
+            margin-bottom: 1.1rem;
         }
 
         .blog-card-links {
             display: flex;
             flex-wrap: wrap;
-            gap: 1.25rem;
+            gap: 1.15rem;
             align-items: center;
         }
 
         .blog-read-link {
             display: inline-flex;
             align-items: center;
-            gap: 0.45rem;
-            color: #3b82f6;
+            gap: 0.4rem;
+            color: var(--blue-600);
             text-decoration: none;
+            font-size: 0.92rem;
             font-weight: 600;
-            transition: color 0.3s ease;
+            transition: color 0.2s ease;
         }
 
         .blog-read-link:hover {
-            color: #1e3a8a;
+            color: var(--navy-800);
         }
 
         .blog-secondary-link {
-            color: #64748b;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.35rem;
+            color: var(--slate-500);
             text-decoration: none;
-            font-size: 0.92rem;
+            font-size: 0.875rem;
             font-weight: 500;
-            transition: color 0.3s ease;
+            transition: color 0.2s ease;
         }
 
         .blog-secondary-link:hover {
-            color: #1e3a8a;
-            text-decoration: underline;
-        }
-
-        /* Projects Section */
-        .projects-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
-            gap: 2rem;
-            margin-top: 2rem;
-        }
-
-        .project-card {
-            background: #f8fafc;
-            border-radius: 12px;
-            padding: 2rem;
-            border: 1px solid #e2e8f0;
-            transition: all 0.3s ease;
-        }
-
-        .project-card:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
-        }
-
-        .project-card h3 {
-            color: #3b82f6;
-            margin-bottom: 1rem;
-            font-size: 1.3rem;
-        }
-
-        .project-card p {
-            color: #4a5568;
-            line-height: 1.6;
-        }
-
-        .project-link {
-            display: inline-block;
-            margin-top: 1rem;
-            color: #3b82f6;
-            text-decoration: none;
-            font-weight: 500;
-            transition: color 0.3s ease;
-        }
-
-        .project-link:hover {
-            color: #1e3a8a;
+            color: var(--navy-800);
         }
 
         /* Contact Section */
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 260px 1fr;
+            gap: 2.5rem;
+            align-items: start;
+        }
+
+        .contact-intro p {
+            font-size: 0.96rem;
+            color: var(--slate-600);
+            line-height: 1.7;
+            margin-bottom: 1.1rem;
+        }
+
+        .contact-email {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: var(--navy-800);
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.94rem;
+            padding: 0.5rem 0.75rem;
+            border-radius: 8px;
+            background: var(--slate-50);
+            border: 1px solid var(--slate-200);
+            transition: border-color 0.2s ease, color 0.2s ease;
+        }
+
+        .contact-email:hover {
+            border-color: #93c5fd;
+            color: var(--blue-600);
+        }
+
         .contact-form {
-            max-width: 600px;
-            margin: 0 auto;
+            width: 100%;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
         }
 
         .form-group {
-            margin-bottom: 1.5rem;
+            margin-bottom: 1.15rem;
         }
 
         .form-group label {
             display: block;
-            margin-bottom: 0.5rem;
+            margin-bottom: 0.4rem;
+            font-size: 0.875rem;
             font-weight: 500;
-            color: #4a5568;
+            color: var(--slate-700);
         }
 
         .form-group input,
         .form-group textarea {
             width: 100%;
-            padding: 1rem;
-            border: 2px solid #e2e8f0;
+            padding: 0.7rem 0.9rem;
+            border: 1px solid #cbd5e1;
             border-radius: 8px;
-            font-size: 1rem;
-            transition: border-color 0.3s ease;
+            font-family: inherit;
+            font-size: 0.95rem;
+            color: var(--slate-900);
+            background: var(--white);
+            transition: border-color 0.2s ease, box-shadow 0.2s ease;
         }
 
         .form-group input:focus,
         .form-group textarea:focus {
             outline: none;
-            border-color: #3b82f6;
+            border-color: var(--blue-600);
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
         }
 
         .form-group textarea {
             resize: vertical;
-            min-height: 120px;
+            min-height: 115px;
         }
 
         .submit-btn {
-            background: linear-gradient(135deg, #3b82f6 0%, #1e3a8a 100%);
-            color: white;
+            background: var(--navy-800);
+            color: var(--white);
             border: none;
-            padding: 1rem 2rem;
+            padding: 0.72rem 1.4rem;
             border-radius: 8px;
-            font-size: 1rem;
+            font-family: inherit;
+            font-size: 0.95rem;
             font-weight: 500;
             cursor: pointer;
-            transition: all 0.3s ease;
+            transition: background-color 0.2s ease, transform 0.2s ease;
         }
 
         .submit-btn:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 5px 15px rgba(59, 130, 246, 0.4);
+            background: var(--blue-600);
+            transform: translateY(-1px);
         }
 
         /* Footer */
         footer {
-            background: rgba(255, 255, 255, 0.95);
-            backdrop-filter: blur(10px);
-            text-align: center;
-            padding: 2rem 0;
-            margin-top: 3rem;
-            color: #4a5568;
+            border-top: 1px solid var(--slate-200);
+            background: var(--white);
+            padding: 1.75rem 0;
+            color: var(--slate-500);
+            font-size: 0.875rem;
         }
 
-        /* Responsive Design */
+        .footer-inner {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .footer-links {
+            display: flex;
+            gap: 1.25rem;
+        }
+
+        .footer-links a {
+            color: var(--slate-500);
+            text-decoration: none;
+            transition: color 0.2s ease;
+        }
+
+        .footer-links a:hover {
+            color: var(--navy-800);
+        }
+
+        /* Responsive */
         @media (max-width: 768px) {
+            .header-inner {
+                height: auto;
+                padding: 0.85rem 0;
+                flex-wrap: wrap;
+                gap: 0.75rem;
+            }
+
             .nav-links {
-                flex-direction: column;
-                gap: 0.5rem;
+                order: 3;
+                width: 100%;
+                justify-content: flex-start;
+                overflow-x: auto;
+                padding-top: 0.25rem;
+                border-top: 1px solid var(--slate-100);
             }
 
-            .section-header h2 {
-                font-size: 2rem;
+            .hero-band {
+                padding: 3rem 0;
             }
 
-            .section-content {
-                padding: 2rem;
-            }
-
-            .projects-grid {
-                grid-template-columns: 1fr;
-            }
-
-            .blog-card {
-                grid-template-columns: 1fr;
-            }
-
-            .header-content {
-                flex-direction: column;
-                gap: 1rem;
-            }
-
-            .about-grid {
+            .hero-grid {
                 grid-template-columns: 1fr;
                 text-align: center;
+                gap: 1.5rem;
             }
 
             .profile-image {
                 margin: 0 auto;
+                width: 112px;
+                height: 112px;
             }
 
-            .hero h1 {
-                font-size: 2.5rem;
+            .hero-copy h1 {
+                font-size: 2rem;
             }
 
-            .hero p {
-                font-size: 1.1rem;
+            .hero-links {
+                justify-content: center;
             }
-        }
 
-        /* Smooth scrolling */
-        html {
-            scroll-behavior: smooth;
+            .section {
+                padding: 1.75rem 1.4rem;
+            }
+
+            .blog-card,
+            .contact-grid,
+            .form-row {
+                grid-template-columns: 1fr;
+            }
         }
     </style>
 </head>
 <body>
     <header>
         <div class="container">
-            <div class="header-content">
-                <div class="logo">Gil Pasternak</div>
+            <div class="header-inner">
+                <a href="#" class="logo">Gil Pasternak</a>
+                <nav class="nav-links" aria-label="Primary navigation">
+                    <a href="#about" class="nav-link">About</a>
+                    <a href="#experience" class="nav-link">Experience</a>
+                    <a href="#blog" class="nav-link">Blog</a>
+                    <a href="#contact" class="nav-link">Contact</a>
+                </nav>
                 <div class="social-links">
-                    <a href="https://scholar.google.com/citations?user=YDvCXAQAAAAJ&hl=en" target="_blank" title="Google Scholar">
+                    <a href="https://scholar.google.com/citations?user=YDvCXAQAAAAJ&hl=en" target="_blank" rel="noopener noreferrer" title="Google Scholar" aria-label="Google Scholar">
                         <i class="fas fa-graduation-cap"></i>
                     </a>
-                    <a href="https://www.linkedin.com/in/gil-pasternak-162b9a183/" target="_blank" title="LinkedIn">
+                    <a href="https://www.linkedin.com/in/gil-pasternak-162b9a183/" target="_blank" rel="noopener noreferrer" title="LinkedIn" aria-label="LinkedIn">
                         <i class="fab fa-linkedin"></i>
                     </a>
-                    <a href="https://github.com/gilpasternak35" target="_blank" title="GitHub">
+                    <a href="https://github.com/gilpasternak35" target="_blank" rel="noopener noreferrer" title="GitHub" aria-label="GitHub">
                         <i class="fab fa-github"></i>
                     </a>
                 </div>
@@ -606,75 +684,81 @@
         </div>
     </header>
 
-    <nav>
+    <section class="hero-band">
         <div class="container">
-            <div class="nav-links">
-                <a href="#about" class="nav-link">About</a>
-                <a href="#experience" class="nav-link">Experience</a>
-                <a href="#blog" class="nav-link">Blog</a>
-                <a href="#projects" class="nav-link">Projects</a>
-                <a href="#contact" class="nav-link">Contact</a>
-            </div>
-        </div>
-    </nav>
-
-    <main class="container">
-        <!-- Hero Section -->
-        <section class="hero">
-            <h1>Gil Pasternak</h1>
-            <p>Senior Research Scientist at Code Metal • Post-Training &amp; Evals • NLP Researcher</p>
-        </section>
-
-        <!-- About Section -->
-        <section id="about" class="section">
-            <div class="section-header">
-                <h2>About Me</h2>
-            </div>
-            <div class="section-content">
-                <div class="about-grid">
-                    <img src="information/Gil_img.png" alt="Gil Pasternak" class="profile-image">
-                    <div class="profile-intro">
-                        <h3>Hi, I'm Gil</h3>
-                        <p>Currently a Senior Research Scientist at Code Metal, where I work primarily on post-training and evals. My interests sit at the intersection of natural language modeling, alignment, and (some) Machine Learning theory.</p>
+            <div class="hero-grid">
+                <img src="information/Gil_img.png" alt="Gil Pasternak" class="profile-image">
+                <div class="hero-copy">
+                    <h1>Gil Pasternak</h1>
+                    <p class="hero-role">Senior Research Scientist at Code Metal</p>
+                    <p class="hero-focus">Post-Training &amp; Evals &middot; Natural Language Modeling &middot; Alignment</p>
+                    <div class="hero-links">
+                        <a href="https://scholar.google.com/citations?user=YDvCXAQAAAAJ&hl=en" target="_blank" rel="noopener noreferrer" class="hero-pill">
+                            <i class="fas fa-graduation-cap"></i> Google Scholar
+                        </a>
+                        <a href="https://www.linkedin.com/in/gil-pasternak-162b9a183/" target="_blank" rel="noopener noreferrer" class="hero-pill">
+                            <i class="fab fa-linkedin"></i> LinkedIn
+                        </a>
+                        <a href="https://github.com/gilpasternak35" target="_blank" rel="noopener noreferrer" class="hero-pill">
+                            <i class="fab fa-github"></i> GitHub
+                        </a>
                     </div>
                 </div>
-                
+            </div>
+        </div>
+    </section>
+
+    <main class="container">
+        <div class="section-stack">
+            <!-- About Section -->
+            <section id="about" class="section">
+                <div class="section-top">
+                    <div>
+                        <div class="section-eyebrow">Overview</div>
+                        <h2>About</h2>
+                    </div>
+                </div>
                 <div class="about-content">
-                    <p>Previously, I was a Member of Technical Staff at Fastino, a Researcher at Loris (acquired by Contentsquare), one of the earliest core engineers at Great Expectations, and did AI research at NVIDIA. I earned my Bachelor's in Mathematics and Computer Science and Master's in Computer Science from UC San Diego, where I was fortunate to be advised by <a href="http://misha.belkin-wang.org" target="_blank">Misha Belkin</a> and <a href="https://jacobsschool.ucsd.edu/faculty/profile?id=118" target="_blank">Ramamohan Paturi</a>.</p>
-                    
+                    <p>Hi, I'm Gil — currently a Senior Research Scientist at Code Metal, where I work primarily on post-training and evals. My interests sit at the intersection of natural language modeling, alignment, and (some) Machine Learning theory.</p>
+
+                    <p>Previously, I was a Member of Technical Staff at Fastino, a Researcher at Loris (acquired by Contentsquare), one of the earliest core engineers at Great Expectations, and did AI research at NVIDIA. I earned my Bachelor's in Mathematics and Computer Science and Master's in Computer Science from UC San Diego, where I was fortunate to be advised by <a href="http://misha.belkin-wang.org" target="_blank" rel="noopener noreferrer">Misha Belkin</a> and <a href="https://jacobsschool.ucsd.edu/faculty/profile?id=118" target="_blank" rel="noopener noreferrer">Ramamohan Paturi</a>.</p>
+
                     <p>Outside of work, you can usually find me reading alignment papers, lifting heavy things, or getting into lengthy conversations with Uber drivers. I love chatting about alignment, language models, or the weird quirks of language-based systems — if this is something that also interests you, reach out!</p>
                 </div>
-            </div>
-        </section>
+            </section>
 
-        <!-- Experience Section -->
-        <section id="experience" class="section">
-            <div class="section-header">
-                <h2>Experience</h2>
-            </div>
-            <div class="section-content">
-                <div class="resume-wrap">
+            <!-- Experience Section -->
+            <section id="experience" class="section">
+                <div class="section-top">
+                    <div>
+                        <div class="section-eyebrow">Curriculum Vitae</div>
+                        <h2>Experience</h2>
+                    </div>
                     <div class="resume-actions">
-                        <a class="resume-open" href="information/Gil_Resume.pdf" target="_blank" rel="noopener noreferrer">
+                        <a class="btn-primary" href="information/Gil_Resume.pdf" target="_blank" rel="noopener noreferrer">
                             <i class="fas fa-external-link-alt"></i> Open PDF
                         </a>
-                        <a class="resume-download" href="information/Gil_Resume.pdf" download="Gil_Pasternak_Resume.pdf">
+                        <a class="btn-secondary" href="information/Gil_Resume.pdf" download="Gil_Pasternak_Resume.pdf">
                             <i class="fas fa-download"></i> Download
                         </a>
                     </div>
-                    <div id="resume-viewer" class="resume-viewer" aria-label="Resume preview">
-                        <p class="resume-status" id="resume-status">Loading resume…</p>
-                    </div>
                 </div>
-            </div>
-        </section>
+                <div id="resume-viewer" class="resume-viewer" aria-label="Resume preview">
+                    <p class="resume-status" id="resume-status">Loading resume…</p>
+                </div>
+            </section>
 
-        <!-- Blog Section -->
-        <section id="blog" class="section">
-            <div class="section-header">
-                <h2>Blog</h2>
-            </div>
-            <div class="section-content">
+            <!-- Blog Section -->
+            <section id="blog" class="section">
+                <div class="section-top">
+                    <div>
+                        <div class="section-eyebrow">Writing</div>
+                        <h2>Blog</h2>
+                    </div>
+                    <a class="btn-secondary" href="blog/">
+                        All Posts <i class="fas fa-arrow-right"></i>
+                    </a>
+                </div>
                 <div class="blog-list">
                     <article class="blog-card">
                         <a href="blog/coding-agents-write-more-tests-but-can-we-trust-them.html">
@@ -704,89 +788,71 @@
                         </div>
                     </article>
                 </div>
-            </div>
-        </section>
+            </section>
 
-        <!-- Projects Section -->
-        <section id="projects" class="section">
-            <div class="section-header">
-                <h2>Fun / Projects</h2>
-            </div>
-            <div class="section-content">
-                <div class="projects-grid">
-                    <div class="project-card">
-                        <h3>AgingGAN</h3>
-                        <p>A GAN trained for a Deep Learning course that takes faces and ages them. Includes both a custom U-Net Variation (designed from first principles) and a modification of CycleGAN. Also includes some interpretability work, including Guided Backpropagation and Feature Visualization.</p>
-                        <a href="https://github.com/gilpasternak35/AgingGAN" target="_blank" class="project-link">
-                            <i class="fab fa-github"></i> View Project
-                        </a>
-                    </div>
-                    
-                    <div class="project-card">
-                        <h3>Likelihood</h3>
-                        <p>An ML-Centric Data Quality Engine trained to identify anomalies in data, irrespective of domain. Includes a multitude of methods, including KDE Estimation, Time-Series based prediction, and PCA.</p>
-                        <a href="https://github.com/gilpasternak35/Likelihood" target="_blank" class="project-link">
-                            <i class="fab fa-github"></i> View Project
-                        </a>
-                    </div>
-                    
-                    <div class="project-card">
-                        <h3>SongRecommender</h3>
-                        <p>A recommender system (collaborative filtering + content based algorithm based) that beats some existing baselines for song recommendations, equipped with a smooth UX design.</p>
-                        <a href="https://github.com/gilpasternak35/SongRecommender" target="_blank" class="project-link">
-                            <i class="fab fa-github"></i> View Project
-                        </a>
+            <!-- Contact Section -->
+            <section id="contact" class="section">
+                <div class="section-top">
+                    <div>
+                        <div class="section-eyebrow">Get in Touch</div>
+                        <h2>Contact</h2>
                     </div>
                 </div>
-            </div>
-        </section>
+                <div class="contact-grid">
+                    <div class="contact-intro">
+                        <p>Interested in alignment, post-training, evals, or language models? Feel free to send a note or reach out directly by email.</p>
+                        <a href="mailto:gilpasternak35@gmail.com" class="contact-email">
+                            <i class="fas fa-envelope"></i> gilpasternak35@gmail.com
+                        </a>
+                    </div>
+                    <form class="contact-form" id="contactForm">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="name">Name</label>
+                                <input type="text" id="name" name="name" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="email">Email</label>
+                                <input type="email" id="email" name="email" required>
+                            </div>
+                        </div>
 
-        <!-- Contact Section -->
-        <section id="contact" class="section">
-            <div class="section-header">
-                <h2>Contact</h2>
-            </div>
-            <div class="section-content">
-                <form class="contact-form" id="contactForm">
-                    <div class="form-group">
-                        <label for="name">Name</label>
-                        <input type="text" id="name" name="name" required>
-                    </div>
-                    
-                    <div class="form-group">
-                        <label for="email">Email</label>
-                        <input type="email" id="email" name="email" required>
-                    </div>
-                    
-                    <div class="form-group">
-                        <label for="message">Message</label>
-                        <textarea id="message" name="message" required></textarea>
-                    </div>
-                    
-                    <button type="submit" class="submit-btn">Send Message</button>
-                </form>
-            </div>
-        </section>
+                        <div class="form-group">
+                            <label for="message">Message</label>
+                            <textarea id="message" name="message" required></textarea>
+                        </div>
+
+                        <button type="submit" class="submit-btn">Send Message</button>
+                    </form>
+                </div>
+            </section>
+        </div>
     </main>
 
     <footer>
         <div class="container">
-            <p>&copy; 2026 Gil Pasternak. All rights reserved.</p>
+            <div class="footer-inner">
+                <p>&copy; 2026 Gil Pasternak</p>
+                <div class="footer-links">
+                    <a href="https://scholar.google.com/citations?user=YDvCXAQAAAAJ&hl=en" target="_blank" rel="noopener noreferrer">Google Scholar</a>
+                    <a href="https://www.linkedin.com/in/gil-pasternak-162b9a183/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+                    <a href="https://github.com/gilpasternak35" target="_blank" rel="noopener noreferrer">GitHub</a>
+                </div>
+            </div>
         </div>
     </footer>
 
     <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
     <script>
-        // Smooth navigation highlighting
+        // Navigation active section highlighting
         const navLinks = document.querySelectorAll('.nav-link');
-        const sections = document.querySelectorAll('.section');
+        const sections = document.querySelectorAll('main .section');
 
-        window.addEventListener('scroll', () => {
+        function updateActiveNav() {
             let current = '';
             sections.forEach(section => {
                 const sectionTop = section.offsetTop;
-                const sectionHeight = section.clientHeight;
-                if (scrollY >= (sectionTop - 200)) {
+                if (window.scrollY >= sectionTop - 160) {
                     current = section.getAttribute('id');
                 }
             });
@@ -797,38 +863,39 @@
                     link.classList.add('active');
                 }
             });
+        }
+
+        window.addEventListener('scroll', updateActiveNav, { passive: true });
+        updateActiveNav();
+
+        // Smooth scroll for navigation links
+        navLinks.forEach(link => {
+            link.addEventListener('click', function(e) {
+                const targetId = this.getAttribute('href');
+                if (targetId && targetId.startsWith('#')) {
+                    e.preventDefault();
+                    const targetSection = document.querySelector(targetId);
+                    if (targetSection) {
+                        targetSection.scrollIntoView({ behavior: 'smooth' });
+                    }
+                }
+            });
         });
 
         // Contact form handling
         document.getElementById('contactForm').addEventListener('submit', function(e) {
             e.preventDefault();
-            
+
             const formData = new FormData(this);
             const name = formData.get('name');
             const email = formData.get('email');
             const message = formData.get('message');
-            
-            // Create mailto link
-            const mailtoLink = `mailto:gilpasternak35@gmail.com?subject=Contact from ${encodeURIComponent(name)}&body=${encodeURIComponent(`Name: ${name}\nEmail: ${email}\n\nMessage:\n${message}`)}`;
-            
-            // Open default email client
-            window.open(mailtoLink);
-            
-            // Reset form
-            this.reset();
-            
-            // Show success message
-            alert('Thank you for your message! Your email client should open with the message pre-filled.');
-        });
 
-        // Smooth scroll for navigation links
-        navLinks.forEach(link => {
-            link.addEventListener('click', function(e) {
-                e.preventDefault();
-                const targetId = this.getAttribute('href');
-                const targetSection = document.querySelector(targetId);
-                targetSection.scrollIntoView({ behavior: 'smooth' });
-            });
+            const mailtoLink = `mailto:gilpasternak35@gmail.com?subject=Contact from ${encodeURIComponent(name)}&body=${encodeURIComponent(`Name: ${name}\nEmail: ${email}\n\nMessage:\n${message}`)}`;
+
+            window.open(mailtoLink);
+            this.reset();
+            alert('Thank you for your message! Your email client should open with the message pre-filled.');
         });
 
         // Render resume with PDF.js so Safari (and mobile browsers) show pages
@@ -860,7 +927,7 @@
                 if (!pdfDoc) return;
 
                 const token = ++renderToken;
-                const width = Math.max(viewer.clientWidth - 32, 280);
+                const width = Math.max(viewer.clientWidth - 40, 280);
                 clearPages();
 
                 for (let pageNum = 1; pageNum <= pdfDoc.numPages; pageNum++) {
